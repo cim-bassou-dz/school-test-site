@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b5e34">
+<title>المتابعة المدرسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1 id="ttl">المتابعة المدرسية</h1><button id="auth">دخول الإدارة</button></header>
+<main><nav id="nav"></nav><div id="v"><noscript>يلزم تفعيل JavaScript.</noscript></div></main>
+<footer id="ft"></footer><div id="m" role="status"></div>
+<script>   // إن فشل تحميل وحدات JS (انقطاع/حظر) تظهر رسالة بدل صفحة فارغة
+addEventListener('error', e => { if (!window.__ok && e.target && e.target.tagName === 'SCRIPT') document.getElementById('v').innerHTML = '<div class="card"><p class="err">تعذر تحميل المنصة. تحققوا من الاتصال بالإنترنت ثم أعيدوا فتح الصفحة.</p></div>'; }, true);
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
