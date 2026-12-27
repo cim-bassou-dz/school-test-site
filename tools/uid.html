@@ -1,0 +1,11 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عرض UID (للاختبار فقط)</title>
+<style>body{font:16px system-ui;background:#111;color:#eee;padding:16px;max-width:480px;margin:auto}input,button{width:100%;padding:12px;margin:6px 0;font-size:16px;box-sizing:border-box}#o{word-break:break-all;background:#222;padding:12px;margin-top:12px;user-select:all;font-family:monospace;font-size:18px}</style></head><body>
+<h3>عرض UID حساب الاختبار</h3><p>أداة اختبار فقط: تسجّل الدخول ثم تعرض UID لتنسخه. لا تُنشر مع المنصة الحقيقية.</p>
+<input id="e" type="email" dir="ltr" placeholder="البريد"><input id="p" type="password" dir="ltr" placeholder="كلمة السر"><button id="b">عرض UID</button><div id="o"></div>
+<script type="module">
+import { FIREBASE } from '../js/config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const a = getAuth(initializeApp(FIREBASE)), o = document.getElementById('o');
+document.getElementById('b').onclick = async () => { o.textContent = '...'; try { const r = await signInWithEmailAndPassword(a, e.value.trim(), p.value); o.textContent = r.user.uid; await signOut(a); } catch (x) { o.textContent = 'خطأ: ' + (x.code || x.message); } };
+</script></body></html>
